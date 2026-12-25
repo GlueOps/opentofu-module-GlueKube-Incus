@@ -32,8 +32,7 @@ resource "autoglue_cluster_control_plane_record_set" "ctrl_record" {
 }
 
 module "cluster_metadata" {
-  # TODO before merging: the release tag that includes https://github.com/GlueOps/opentofu-module-autoglue-metadata/pull/16
-  source = "git::https://github.com/GlueOps/opentofu-module-autoglue-metadata.git?ref=bd553b191da5981281a57673daff5c2bb3fc7997"
+  source = "git::https://github.com/GlueOps/opentofu-module-autoglue-metadata.git?ref=v0.1.0"
 
   cluster_id       = autoglue_cluster.cluster.id
   cluster_metadata = merge(var.cluster_metadata, { cloud = "incus" })
